@@ -112,7 +112,10 @@ client.on(Events.InteractionCreate, async interaction => {
       code: error.code,
       message: error.message,
       commandName: interaction.commandName,
-      customId: interaction.customId
+      customId: interaction.customId,
+      interactionAgeMs: Date.now() - interaction.createdTimestamp,
+      gatewayPingMs: client.ws.ping,
+      processUptimeSeconds: Math.floor(process.uptime())
     };
     if (error.code === 10062) {
       console.warn('Interação expirou antes de ser confirmada:', details);
